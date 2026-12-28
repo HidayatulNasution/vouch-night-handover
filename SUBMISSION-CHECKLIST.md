@@ -2,17 +2,14 @@
 
 ## Repository and deployment
 
-- Candidate repository URL — not available. The configured origin is the
-  [Vouch assessment repository](https://github.com/Vouch-SG-Pte-Ltd/full-stack-engineer-assessment).
-  It is the upstream repository and should not be used as the candidate URL.
-- Public browser URL — not available.
-- Public API URL — not available.
+- [Candidate repository](https://github.com/HidayatulNasution/vouch-night-handover)
+- [Public browser](https://vouch-night-handover.fly.dev/)
+- [Public API](https://vouch-night-handover.fly.dev/handover)
 - Local production verification used `http://127.0.0.1:4179/` and
   `http://127.0.0.1:4179/handover`. The test server has been stopped.
-- Deployment configuration — `Dockerfile` and Node build/start instructions
-  in `README.md`. The Docker engine was unavailable during verification.
+- Deployment configuration — `Dockerfile` and `fly.toml`.
 
-## Verified locally
+## Verification
 
 Run the production server with `PORT=4179` after building. The following
 PowerShell commands reproduce the sample request used for local verification.
@@ -28,6 +25,8 @@ curl.exe --silent --show-error --fail-with-body -X POST http://127.0.0.1:4179/ha
 - Local curl verification for 2026-05-29 returned 13 items, 22 sources and
   3 warnings. For 2026-05-30 it returned 18 items, 28 sources and 5 warnings.
   All item references existed in the respective source maps.
+- Public curl verification returned the same counts for both dates, with all
+  item references present. The public health endpoint returned 200.
 - The local production browser displayed both mornings and expandable evidence.
 
 ## Review and limitations
@@ -43,11 +42,7 @@ curl.exe --silent --show-error --fail-with-body -X POST http://127.0.0.1:4179/ha
 
 ## Remaining actions
 
-1. Publish the full existing history to an authorized candidate-owned repository
-   and record its URL. The current branch is `main` and is five commits ahead
-   of the upstream tracking branch.
-2. Deploy one Node service with the commands in `README.md`. Record the real
-   browser and API URLs, then repeat the curl and browser checks for both dates.
-3. Add a full AI conversation export if required and available. Complete the
+1. Commit and push the final documentation updates to the candidate repository.
+2. Add a full AI conversation export if required and available. Complete the
    time record in `DECISIONS.md` if the times were recorded.
-4. Reply to the assessment email with the required deliverables after review.
+3. Reply to the assessment email with the required deliverables after review.

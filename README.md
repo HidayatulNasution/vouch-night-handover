@@ -108,15 +108,25 @@ sample mornings and displayed expandable source evidence. The sample
 `curl` request above returned valid responses for both dates, with all item
 references present in `sources`.
 
-No public deployment has been completed. The Docker engine was not running
-during verification, so the container build remains unverified. Deploy to an
-authorized Node hosting account, then repeat the browser and curl checks and
-record the public URLs below.
+## Live deployment
 
-- Browser URL — candidate to complete after deployment.
-- API URL — candidate to complete after deployment.
-- Candidate GitHub repository URL — candidate to complete after publishing
-  the full local history to their own repository.
+- [GitHub repository](https://github.com/HidayatulNasution/vouch-night-handover)
+- [Browser](https://vouch-night-handover.fly.dev/)
+- [API endpoint](https://vouch-night-handover.fly.dev/handover)
+
+The public health endpoint returned 200. Both sample POST requests succeeded
+with all item references present. Reproduce the May 30 request from the root
+in Git Bash.
+
+```sh
+node scripts/sample-request.mjs 2026-05-30 sample-request.json
+curl --fail-with-body -X POST https://vouch-night-handover.fly.dev/handover \
+  -H "Content-Type: application/json" \
+  --data-binary @sample-request.json
+```
+
+Use `2026-05-29` in the first command to verify the earlier morning.
+Fly.io uses the checked-in `fly.toml` and Dockerfile.
 
 ## Design notes
 

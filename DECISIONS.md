@@ -62,7 +62,7 @@ at that time. No separate correction commit was made at that stage.
 - Fixed timezone offsets are supported. Named zones and daylight-saving
   transitions are not implemented.
 - Browser failure and retry flows do not yet have automated UI tests.
-  Public deployment and a candidate-owned repository remain outstanding.
+  Public deployment URLs and verification instructions are in `README.md`.
 
 ## Hours 3–6
 
