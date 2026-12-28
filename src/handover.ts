@@ -48,14 +48,15 @@ function summarize(thread: IssueThread): string {
     const contents = /护照/.test(raw) && /现金/.test(raw) ? ' A passport and cash are reported inside.' : '';
     return `${prefix}Guest reports the safe will not open.${contents} Arrange assistance and confirm departure timing.`;
   }
-  if (thread.topic === 'no_show' && /disput/i.test(raw) && /cancel/i.test(raw) && /within[^.]*window/i.test(raw) && /guest/i.test(raw)) {
+  if (thread.topic === 'no_show' && /disput/i.test(raw) && /cancel/i.test(raw) && /within[^.]*window/i.test(raw)
+    && /(?:says|claims|reports)\s+(?:he|she|they|the guest)\s+(?:phoned|called)/i.test(raw)) {
     return `${prefix}The no-show charge is disputed. The guest reports calling to cancel within the allowed window. Verify the cancellation before confirming or reversing the charge.`;
   }
-  if (thread.topic === 'no_show' && /收了|settle\s*了/i.test(raw) && /一晚/.test(raw)) {
+  if (thread.topic === 'no_show' && /收了|settle\s*了/i.test(raw) && /一晚/.test(raw) && /booking terms|条款/i.test(raw)) {
     return `${prefix}Staff reported applying a one-night no-show charge under the booking terms.`;
   }
   if (thread.topic === 'deposit' && thread.status !== 'resolved' && /never collected|no deposit collected|no deposit on file/i.test(raw)) {
-    const amount = /\bSGD\s+\d+(?:\.\d+)?/i.exec(raw)?.[0];
+    const amount = /\b(SGD\s+\d+(?:\.\d+)?)\s+deposit\b/i.exec(raw)?.[1];
     return `${prefix}${amount ? amount + ' deposit' : 'Deposit'} remains uncollected according to the log. Follow up with finance; confirm checkout timing if needed.`;
   }
   if (thread.topic === 'aircon' && thread.status !== 'resolved' && /(?:remains|stays|marked|is)\s+(?:still\s+)?out of order/i.test(raw) && /compressor/i.test(raw)) {

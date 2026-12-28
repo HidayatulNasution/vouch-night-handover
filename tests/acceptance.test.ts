@@ -114,6 +114,17 @@ describe('brief acceptance', () => {
     expect(changed.sources.evt_0026.text).toBe('Guest requests a goodwill credit. Awaiting review.');
   });
 
+  it('does not turn a denied cancellation call into a reported call', () => {
+    const description = 'Guest disputes the no-show charge and says they never called to cancel within the window.';
+    const result = generateHandover({
+      hotel: request.hotel, proseText: '', morningDate: '2026-06-03',
+      events: [{ id: 'dispute', timestamp: '2026-06-03T01:00:00+08:00',
+        type: 'finance_note', room: '581', description, status: 'pending' }]
+    });
+    expect(itemFor(result, 'dispute')?.text).toContain(description);
+    expect(itemFor(result, 'dispute')?.text).not.toMatch(/guest reports calling to cancel/i);
+  });
+
   it('replays an unseen issue type and resolves it on a later night', () => {
     const hotel = { id: 'other', name: 'Other hotel', timezone: '-04:00' };
     const events = [
