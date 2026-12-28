@@ -4,12 +4,25 @@ A Node.js service and React dashboard that reconcile structured front-desk
 events with relief staff notes. The dashboard calls the same
 `POST /handover` endpoint available to API clients.
 
-## Run locally
+## Architecture
 
-Use Node.js 20 or later.
+Express validates requests with Zod and calls the deterministic generator.
+The generator normalizes both input formats, replays history in hotel time,
+and returns prioritized items with source references and warnings. React
+loads the supplied demo feed and displays the API response. No model or
+database is required at runtime.
+
+## Prerequisites and installation
+
+Use Node.js 20 or later and npm. Run from the repository root.
 
 ```sh
 npm ci
+```
+
+## Development and browser
+
+```sh
 npm run dev
 ```
 
@@ -17,7 +30,7 @@ Open http://127.0.0.1:5173. The development API listens on port 3000.
 Select 29 or 30 May 2026 to inspect the handover and expand each item's
 original evidence.
 
-For a production build:
+For a production build and local server:
 
 ```sh
 npm run build
@@ -25,14 +38,31 @@ npm start
 ```
 
 Open http://127.0.0.1:3000. Set `PORT` to use a hosting platform's port.
+The production server serves the built browser and API together.
 
 ## API
 
-Send JSON with `hotel`, `events`, `proseText`, and `morningDate` to
-`POST /handover`. The response contains `morningDate`, `items`, `sources`,
-and `warnings`. Each item has text, a priority, a reconciliation state,
-and source IDs. Invalid requests return 4xx. Generation failures return 500.
-An empty valid feed returns 200 with a warning.
+Send `Content-Type: application/json` to `POST /handover`. The request has
+this shape.
+
+```json
+{
+  "hotel": { "id": "lumen-sg", "name": "Lumen Boutique Hotel", "timezone": "+08:00" },
+  "events": [],
+  "proseText": "",
+  "morningDate": "2026-05-30"
+}
+```
+
+Events contain `id`, `timestamp` with an offset, `type`, `description`,
+`status` (`resolved`, `unresolved`, or `pending`), and optional nullable
+`room` and `guest`. The hotel timezone is a fixed offset. The response
+contains `morningDate`, `items`, `sources`, and `warnings`. Each item has
+`text`, `priority` (`act`, `pending`, or `fyi`), `state`
+(`still_open`, `newly_resolved`, `new_tonight`, or `resolved_earlier`),
+and `refs`. Each reference maps to a `sources` entry with original `text`.
+Invalid requests return 4xx. Generation failures return 500. An empty
+valid feed returns 200 with a warning.
 
 Generate a full example request from the supplied files and call the API.
 
@@ -71,8 +101,13 @@ instead use `npm ci && npm run build` as its build command and `npm start`
 as its start command. Set the platform-provided `PORT` if needed.
 
 No public deployment URL has been established in this workspace. After
-deployment, replace the local base URL in the example with the public
-service URL and verify both mornings with the sample request.
+deployment, record the browser URL and `/handover` API URL here and verify
+both mornings with the sample request.
+
+- Browser URL — candidate to complete after deployment.
+- API URL — candidate to complete after deployment.
+- Candidate GitHub repository URL — candidate to complete after publishing
+  the full local history to their own repository.
 
 ## Design notes
 

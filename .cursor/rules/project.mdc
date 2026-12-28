@@ -5,4 +5,4 @@ alwaysApply: true
 
 Follow `AGENTS.md` and `BRIEF.md`. Preserve source references and uncertainty.
 Keep the API and browser on the same generation path. Add focused tests for
-changes and run the test, typecheck, and build commands.
+changes and run `npm test`, `npm run typecheck`, and `npm run build`.
