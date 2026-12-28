@@ -94,15 +94,24 @@ To regenerate the reviewed example handovers after building, run
 
 ## Deployment
 
-The repository includes a Dockerfile for a single service. Build with
-`docker build -t vouch-handover .` and run with
-`docker run --rm -p 3000:3000 vouch-handover`. A Node hosting service can
-instead use `npm ci && npm run build` as its build command and `npm start`
-as its start command. Set the platform-provided `PORT` if needed.
+Deploy as one Node.js web service. Use `npm ci && npm run build` as the
+build command and `npm start` as the start command. The server reads the
+platform's `PORT` and serves the built browser and API on the same origin.
+The sample feed is bundled into the browser build.
 
-No public deployment URL has been established in this workspace. After
-deployment, record the browser URL and `/handover` API URL here and verify
-both mornings with the sample request.
+The repository also includes a Dockerfile. With a running Docker engine,
+build with `docker build -t vouch-handover .` and run with
+`docker run --rm -p 3000:3000 vouch-handover`.
+
+Local production verification used `PORT=4179`. The browser loaded both
+sample mornings and displayed expandable source evidence. The sample
+`curl` request above returned valid responses for both dates, with all item
+references present in `sources`.
+
+No public deployment has been completed. The Docker engine was not running
+during verification, so the container build remains unverified. Deploy to an
+authorized Node hosting account, then repeat the browser and curl checks and
+record the public URLs below.
 
 - Browser URL — candidate to complete after deployment.
 - API URL — candidate to complete after deployment.
