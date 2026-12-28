@@ -59,6 +59,9 @@ The tests cover both supplied mornings, source references, cutoff and
 relative dates, synthetic issue history, HTTP validation, and generation
 failure behavior.
 
+To regenerate the reviewed example handovers after building, run
+`node scripts/generate-handovers.mjs`. The outputs are in `examples/`.
+
 ## Deployment
 
 The repository includes a Dockerfile for a single service. Build with
