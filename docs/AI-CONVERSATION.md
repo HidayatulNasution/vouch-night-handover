@@ -1,33 +1,35 @@
 # AI conversation excerpt
 
-The following exchange is copied from the submission-preparation conversation.
+The following exchange is from the submission-preparation conversation.
+The assistant's response has been translated from Indonesian into English.
+Its repository and deployment status reflects the time of that exchange.
 
 ### Assistant
 
-> Repository sudah dipersiapkan untuk submission.
+> The repository has been prepared for submission.
 >
-> **Hasil aktual**
-> - ✅ 48/48 tes lulus.
-> - ✅ Typecheck dan production build berhasil.
-> - ✅ Riwayat Git asli tetap utuh.
-> - ✅ File wajib tersedia.
-> - ✅ Build output dan dependency tidak masuk Git.
-> - ✅ Checklist dibuat di [SUBMISSION-CHECKLIST.md](D:/result/Vouch/full-stack-engineer-assessment/SUBMISSION-CHECKLIST.md).
+> **Actual results**
+> - 48/48 tests passed.
+> - Type checking and the production build succeeded.
+> - The original Git history remains intact.
+> - Required files are present.
+> - Build output and dependencies are not tracked by Git.
+> - The checklist is available in [SUBMISSION-CHECKLIST.md](../SUBMISSION-CHECKLIST.md).
 >
-> **Status submission**
+> **Submission status at the time**
 >
-> | Komponen | Status |
+> | Component | Status |
 > |---|---|
-> | Repository kandidat | Belum tersedia |
-> | Browser publik | Belum deploy |
-> | API publik | Belum deploy |
-> | Curl lokal | Berhasil |
-> | AI conversation | [Excerpt tersedia](D:/result/Vouch/full-stack-engineer-assessment/docs/AI-CONVERSATION.md) |
-> | Branch | `main`, 5 commit di depan upstream |
+> | Candidate repository | Not yet available |
+> | Public browser | Not yet deployed |
+> | Public API | Not yet deployed |
+> | Local curl | Succeeded |
+> | AI conversation | [Excerpt available](AI-CONVERSATION.md) |
+> | Branch | `main`, 5 commits ahead of upstream |
 >
-> Perubahan README dan checklist belum di-commit karena otorisasi commit pada sesi ini belum eksplisit. Tidak ada push atau email yang dikirim.
+> The README and checklist changes have not been committed because permission to commit was not yet explicit in this session. No push or email was sent.
 >
-> **Sebelum submission:** commit perubahan terakhir, publikasikan repository ke akun kandidat, deploy, lalu verifikasi URL publik.
+> **Before submission:** commit the latest changes, publish the repository to the candidate's account, deploy the application, and verify the public URL.
 
 ### User
 
